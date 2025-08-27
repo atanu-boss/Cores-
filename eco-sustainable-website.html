@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Friendly Sustainable Website</title>
+    <style>
+        /* Sustainable CSS with reduced complexity and optimized selectors */
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #159895;
+            --accent-color: #57cc99;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --background: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #121212;
+                --text-color: #f8f9fa;
+                --card-background: #1e1e1e;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background);
+            transition: var(--transition);
+            padding-bottom: 2rem;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo svg {
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #38b67f;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-background);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-card svg {
+            margin-right: 0.5rem;
+        }
+
+        .carbon-calculator {
+            background-color: var(--card-background);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: var(--background);
+            color: var(--text-color);
+        }
+
+        .result {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .blog-section {
+            margin-bottom: 3rem;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background-color: var(--card-background);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-meta {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* AdSense container styling */
+        .ad-container {
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ad-placeholder {
+            background-color: #f0f0f0;
+            padding: 2rem;
+            border-radius: 4px;
+            color: #6c757d;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-color);
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+
+        /* Print styles to reduce printing energy consumption */
+        @media print {
+            * {
+                background: transparent !important;
+                color: black !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+
+            nav, .btn, .carbon-calculator, footer, .ad-container {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 7H9L12 2Z" fill="currentColor"/>
+                    <path d="M17 7L20 12H4L7 7H17Z" fill="currentColor"/>
+                    <path d="M13 12L15 17H9L11 12H13Z" fill="currentColor"/>
+                    <path d="M5 13L6 17H18L19 13H5Z" fill="currentColor"/>
+                </svg>
+                Eco Solutions
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#calculator">Carbon Calculator</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle">🌓</button>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Sustainable Solutions for a Greener Future</h1>
+            <p>Discover eco-friendly practices, reduce your carbon footprint, and join the movement towards a more sustainable lifestyle.</p>
+            <a href="#calculator" class="btn">Calculate Your Impact</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- AdSense Ad Unit -->
+        <div class="ad-container">
+            <div class="ad-placeholder">
+                Google AdSense Ad Unit (Would appear here in production)
+            </div>
+        </div>
+
+        <section class="features" id="features">
+            <div class="feature-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="currentColor"/>
+                    </svg>
+                    Energy Efficiency
+                </h3>
+                <p>Learn how to reduce energy consumption in your home and workplace with our expert tips and innovative solutions.</p>
+            </div>
+            <div class="feature-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Waste Reduction
+                </h3>
+                <p>Discover practical strategies to minimize waste, recycle effectively, and embrace a circular economy approach.</p>
+            </div>
+            <div class="feature-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 7C17 9.76142 14.7614 12 12 12C9.23858 12 7 9.76142 7 7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12C15.3137 12 18 14.6863 18 18V22H6V18C6 14.6863 8.68629 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Community Engagement
+                </h3>
+                <p>Join our community of eco-conscious individuals and organizations working together for a sustainable future.</p>
+            </div>
+        </section>
+
+        <section class="carbon-calculator" id="calculator">
+            <h2>Carbon Footprint Calculator</h2>
+            <p>Calculate your environmental impact and discover ways to reduce your carbon footprint.</p>
+            
+            <form class="calculator-form" id="carbonForm">
+                <div class="form-group">
+                    <label for="energy">Monthly Energy Consumption (kWh)</label>
+                    <input type="number" id="energy" min="0" value="500">
+                </div>
+                <div class="form-group">
+                    <label for="transportation">Weekly Transportation (miles)</label>
+                    <input type="number" id="transportation" min="0" value="100">
+                </div>
+                <div class="form-group">
+                    <label for="diet">Diet Type</label>
+                    <select id="diet">
+                        <option value="vegan">Vegan</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="meatLow">Meat-Eater (Low)</option>
+                        <option value="meatMedium" selected>Meat-Eater (Medium)</option>
+                        <option value="meatHigh">Meat-Eater (High)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="shopping">Shopping Habits</label>
+                    <select id="shopping">
+                        <option value="minimal">Minimal</option>
+                        <option value="moderate" selected>Moderate</option>
+                        <option value="frequent">Frequent</option>
+                    </select>
+                </div>
+            </form>
+            
+            <button type="button" class="btn" id="calculateBtn">Calculate My Footprint</button>
+            
+            <div class="result" id="result">
+                <h3>Your Carbon Footprint</h3>
+                <p id="footprintValue">0.00 tons CO₂ per year</p>
+                <p id="savingsTips"></p>
+            </div>
+        </section>
+
+        <!-- Another AdSense Ad Unit -->
+        <div class="ad-container">
+            <div class="ad-placeholder">
+                Google AdSense Ad Unit (Would appear here in production)
+            </div>
+        </div>
+
+        <section class="blog-section" id="blog">
+            <h2>Latest Eco-Friendly Tips</h2>
+            <div class="blog-posts">
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>10 Easy Ways to Reduce Plastic Waste</h3>
+                        <div class="blog-meta">April 12, 2023 • 5 min read</div>
+                        <p>Simple changes you can make today to significantly reduce your plastic consumption and help protect our oceans.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>How to Create a Sustainable Garden</h3>
+                        <div class="blog-meta">March 28, 2023 • 7 min read</div>
+                        <p>Learn how to grow your own food, compost waste, and create a biodiverse garden that supports local ecosystems.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-content">
+                        <h3>The Future of Renewable Energy</h3>
+                        <div class="blog-meta">March 15, 2023 • 6 min read</div>
+                        <p>Exploring the latest innovations in solar, wind, and other renewable energy technologies that are changing the world.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>We're dedicated to promoting sustainable practices and helping individuals and businesses reduce their environmental impact.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: atanumondal5088@gmail.com </p>
+                <p>Phone: +91789-065-1075</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="YouTube">📺</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Eco Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Backend simulation in frontend JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Dark mode toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            
+            darkModeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                // Update color scheme variable
+                if (document.body.classList.contains('dark-mode')) {
+                    document.documentElement.style.setProperty('--background', '#121212');
+                    document.documentElement.style.setProperty('--text-color', '#f8f9fa');
+                    document.documentElement.style.setProperty('--card-background', '#1e1e1e');
+                } else {
+                    document.documentElement.style.setProperty('--background', '#f8f9fa');
+                    document.documentElement.style.setProperty('--text-color', '#343a40');
+                    document.documentElement.style.setProperty('--card-background', '#ffffff');
+                }
+            });
+            
+            // Carbon footprint calculator functionality
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resultDiv = document.getElementById('result');
+            const footprintValue = document.getElementById('footprintValue');
+            const sa
